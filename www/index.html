@@ -249,7 +249,7 @@ nav .count{position:absolute;top:5px;left:calc(50% + 7px);background:var(--ac);c
     </div>
     <p class="desc" style="margin-top:10px">Com o endereço configurado, o foco verifica sozinho ao abrir e avisa quando houver versão nova.</p>
     <button class="btn menu-btn" id="settings-close" style="text-align:center">Fechar</button>
-    <p class="version">foco v2.7</p>
+    <p class="version">foco v2.8</p>
   </div>
 </div>
 
@@ -267,9 +267,9 @@ const PRIO_COLOR={1:'#9aa3a8',2:'#e8b34b',3:'#e5534b'};
 const DIMS=[[0.18,'Leve'],[0.38,'Média'],[0.58,'Forte']];
 const KEY='foco_v2';
 
-const VERSION_CODE=9,VERSION_NAME='2.7';
+const VERSION_CODE=10,VERSION_NAME='2.8';
 const DEFAULT_UPDATE_URL='https://raw.githubusercontent.com/Fleps21/foco/main/update.json';
-let S={notes:[],tab:'foco',assistant:{tarefa:true,meta:true,ideia:true},reminders:false,updateUrl:''};
+let S={notes:[],tab:'foco',assistant:{tarefa:true,meta:true,ideia:true},reminders:false,updateUrl:DEFAULT_UPDATE_URL};
 let editing=null,draft=null,found=[],query='',filter='todas',toastTimer=null,undoAction=null;
 
 /* ---------- persistência (migra v1 e versões anteriores) ---------- */
@@ -890,7 +890,7 @@ $('msave').onclick=()=>{
 $('mdel').onclick=()=>{const id=editing;closeModal();deleteNote(id)};
 
 /* ---------- ajustes / backup ---------- */
-$('settings-btn').onclick=()=>{$('update-url').value=S.updateUrl||'';$('settings').classList.add('show')};
+$('settings-btn').onclick=()=>{$('update-url').value=S.updateUrl||DEFAULT_UPDATE_URL;$('settings').classList.add('show')};
 $('settings-close').onclick=()=>$('settings').classList.remove('show');
 $('settings').addEventListener('click',e=>{if(e.target.id==='settings')e.target.classList.remove('show')});
 $('export-btn').onclick=()=>{
@@ -972,10 +972,7 @@ function bindVoice(){
 let pendingUpdate=null,updateManual=false;
 function checkUpdate(manual){
   updateManual=!!manual;
-  if(!S.updateUrl){
-    if(manual)toast('Configure o endereço de atualização primeiro');
-    return;
-  }
+  if(!S.updateUrl)S.updateUrl=DEFAULT_UPDATE_URL;
   const url=S.updateUrl+(S.updateUrl.includes('?')?'&':'?')+'t='+Date.now();
   if(window.FocoNative&&FocoNative.checkUpdate){FocoNative.checkUpdate(url);return}
   fetch(url).then(r=>r.text()).then(t=>window.__focoUpdateResult(t))
