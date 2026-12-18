@@ -249,7 +249,7 @@ nav .count{position:absolute;top:5px;left:calc(50% + 7px);background:var(--ac);c
     </div>
     <p class="desc" style="margin-top:10px">Com o endereço configurado, o foco verifica sozinho ao abrir e avisa quando houver versão nova.</p>
     <button class="btn menu-btn" id="settings-close" style="text-align:center">Fechar</button>
-    <p class="version">foco v2.8</p>
+    <p class="version">foco v2.9</p>
   </div>
 </div>
 
@@ -267,7 +267,7 @@ const PRIO_COLOR={1:'#9aa3a8',2:'#e8b34b',3:'#e5534b'};
 const DIMS=[[0.18,'Leve'],[0.38,'Média'],[0.58,'Forte']];
 const KEY='foco_v2';
 
-const VERSION_CODE=10,VERSION_NAME='2.8';
+const VERSION_CODE=11,VERSION_NAME='2.9';
 const DEFAULT_UPDATE_URL='https://raw.githubusercontent.com/Fleps21/foco/main/update.json';
 let S={notes:[],tab:'foco',assistant:{tarefa:true,meta:true,ideia:true},reminders:false,updateUrl:DEFAULT_UPDATE_URL};
 let editing=null,draft=null,found=[],query='',filter='todas',toastTimer=null,undoAction=null;
@@ -983,6 +983,7 @@ window.__focoUpdateResult=text=>{
   try{info=JSON.parse(text)}catch(e){}
   if(info&&info.versionCode>VERSION_CODE&&info.apkUrl){
     pendingUpdate=info;
+    $('settings').classList.remove('show');
     $('update-text').textContent='Versão '+(info.versionName||'nova')+' disponível'
       +(info.notes?' · '+info.notes:'');
     $('update-banner').classList.add('show');
