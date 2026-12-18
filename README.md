@@ -1,0 +1,95 @@
+# FOCO — Seu segundo cérebro
+
+App de post-its para esvaziar a cabeça: você escreve ou fala tudo que está
+pensando e o FOCO separa em **Tarefas**, **Ideias** e **Metas**.
+
+## Arquivos
+
+- `www/index.html` — o app inteiro em um arquivo só (funciona no navegador também)
+- `android/` — casca Android nativa (WebView + voz nativa + backup em Downloads)
+- `build-apk.sh` — compila e assina o APK sem Gradle
+- `foco.apk` — APK pronto para instalar
+- `foco.keystore` — chave de assinatura (senha guardada fora do repositório, em `.keypass`). **Guarde bem:**
+  futuras atualizações do app precisam ser assinadas com a mesma chave,
+  senão o Android exige desinstalar antes (e os post-its se perdem).
+
+## v2.5 — atualização automática (mecanismo pronto)
+
+O app verifica um `update.json` ao abrir (endereço configurável em
+Ajustes) e, se houver `versionCode` maior, mostra faixa "Atualizar":
+baixa o APK e abre o instalador. Falta hospedar `update.json` + APK
+num endereço fixo (recomendado: GitHub Releases, grátis; o
+`update.json` fica em raw.githubusercontent.com e o `apkUrl` aponta
+para o asset da release). A cada versão nova: subir APK + atualizar
+o `update.json` — o celular do Edy se atualiza sozinho, só confirmando
+a instalação (exigência do Android fora da Play Store).
+
+## v2.4 — Drive, Agenda e lembretes
+
+Sem login novo: usa os apps do Google já logados no celular, via
+compartilhamento (ShareProvider próprio, sem biblioteca externa).
+
+- *Ideias*: botão "Exportar ideias para o Drive" gera documento
+  `foco-ideias-AAAA-MM-DD.md` e abre a folha de compartilhar
+- *Tarefas/Metas*: botão "Enviar para a Agenda do Google" gera `.ics`
+  com tarefas datadas (horário do plano do assistente ou 9h no prazo)
+  e próxima sessão de cada meta, todos com alarme de 15 min
+- *Lembretes* (botão liga/desliga em Tarefas/Metas): notificações
+  nativas 15 min antes de cada horário, reagendadas ao abrir/editar
+  e após reiniciar o celular (AlarmManager + BootReceiver)
+
+## v2.3 — capa enquadrada + assistente por aba
+
+- Capa preta "FOCO." com fonte menor e margem segura (não corta mais
+  no lançador Samsung)
+- **Assistente** no topo de cada aba, entendendo o objetivo dela:
+  - *Tarefas*: ordem sugerida (atrasadas e prazos primeiro, depois
+    prioridade) com horários estimados a partir de agora e duração
+    por tipo de atividade
+  - *Metas*: próximo passo pequeno + rotina semanal sugerida conforme
+    o tipo da meta (estudo, saúde, dinheiro, leitura, projeto...)
+  - *Ideias*: sugestão leve para amadurecer uma ideia em 15 min
+- Cada card do assistente pode ser ocultado/mostrado por aba
+
+## v2.1 — minimalista + foto de fundo
+
+- Visual limpo: fundo quase preto, bordas finas, sem emojis decorativos,
+  post-its planos em cores pastel suaves, navegação discreta
+- Cada post-it pode ter **foto de fundo** da galeria (comprimida
+  automaticamente para caber no armazenamento), com controle de
+  escurecimento (leve/média/forte) para o texto continuar legível
+- Botões no editor: escolher/trocar foto, remover e **baixar a foto**
+  de volta para a pasta Downloads
+- Editor com prévia ao vivo do post-it enquanto você escreve
+- Fotos entram no backup JSON automaticamente
+
+## Melhorias da v2
+
+- Busca e filtros (abertas / concluídas / fixadas) em cada aba
+- Fixar post-it no topo 📌
+- Prazo com etiquetas (Hoje / Amanhã / Atrasada) — detectado também no texto
+  ("pagar a conta amanhã" já entra com prazo)
+- Prioridade baixa/média/alta com bolinha colorida
+- Barra de progresso do dia e conclusão direto da tela Foco
+- Desfazer ao apagar ou concluir
+- Backup: exportar/importar JSON (no APK salva na pasta Downloads)
+- Voz nativa no APK (reconhecimento do Android em pt-BR, frases seguidas)
+- Vibração ao salvar/concluir, botão Voltar fecha janelas e volta à aba Foco
+- Migração automática dos dados da v1 (`foco_v1` → `foco_v2`)
+- Acessibilidade: rótulos, foco visível, Esc fecha, Enter abre nota
+
+## Como recompilar
+
+Requer JDK 17 e o Android SDK em `sdk/` (platforms;android-34,
+build-tools;34.0.0). Depois:
+
+```bash
+./build-apk.sh
+```
+
+## Instalar no celular
+
+Transfira `foco.apk` para o aparelho e toque nele. O Android vai pedir
+permissão para instalar apps de fontes desconhecidas — é normal para APK
+fora da Play Store. Na primeira vez que usar o microfone, o app pede a
+permissão de áudio.

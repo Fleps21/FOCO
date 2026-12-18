@@ -1,0 +1,14 @@
+# Nunca publicar: chave de assinatura e senha
+foco.keystore
+.keypass
+*.keystore
+
+# Ferramentas e SDK locais (grandes, baixáveis de novo)
+sdk/
+tools/
+
+# Saídas de build
+build/
+*.apk
+*.idsig
+android/assets/

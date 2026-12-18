@@ -1,0 +1,2 @@
+Ícones em base64 (o envio pelo conector aceita só texto).
+Para restaurar: base64 -d arquivo.png.b64 > arquivo.png
