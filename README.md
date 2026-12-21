@@ -13,6 +13,15 @@ pensando e o FOCO separa em **Tarefas**, **Ideias** e **Metas**.
   futuras atualizações do app precisam ser assinadas com a mesma chave,
   senão o Android exige desinstalar antes (e os post-its se perdem).
 
+## v3.1 — horário alterável + menu do post-it
+
+- Toque num horário sugerido pelo assistente (Tarefas, Metas ou Ideias)
+  para alterar dia, hora e duração; o horário escolhido fica salvo no
+  post-it, aparece nele com ◷ e vale para Agenda e lembretes. Dá para
+  voltar à sugestão do assistente quando quiser.
+- Cada post-it tem menu de três pontinhos (⋮) com Editar, Alterar
+  horário, Fixar/Desfixar, Concluir/Reabrir e Excluir (com desfazer).
+
 ## v2.5 — atualização automática (mecanismo pronto)
 
 O app verifica um `update.json` ao abrir (endereço configurável em

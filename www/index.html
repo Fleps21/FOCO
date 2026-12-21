@@ -29,7 +29,7 @@ main{padding:12px 16px;max-width:1000px;margin:0 auto}
 .sub{color:var(--mut);margin:4px 2px 14px;font-size:14.5px}
 .panel{border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;background:var(--surface)}
 .panel h2{margin:0 0 4px;font-size:20px;font-weight:600;letter-spacing:-.01em}
-textarea,input[type=text],input[type=search],input[type=date]{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;resize:vertical;outline:none;color-scheme:dark}
+textarea,input[type=text],input[type=search],input[type=date],input[type=datetime-local]{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;resize:vertical;outline:none;color-scheme:dark}
 textarea:focus,input:focus{border-color:var(--ac)}
 .row{display:flex;gap:8px;margin-top:10px}
 .btn{border:1px solid var(--line);border-radius:99px;padding:11px 18px;background:transparent;color:var(--ink)}
@@ -69,7 +69,8 @@ textarea:focus,input:focus{border-color:var(--ac)}
 .assistant ol{list-style:none;margin:0;padding:0;counter-reset:step}
 .assistant li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .assistant li:first-of-type{border-top:0}
-.assistant .when{flex:none;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ac);font-weight:650;min-width:86px;padding-top:1px}
+.assistant .when{flex:none;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ac);font-weight:650;min-width:104px;padding:2px 0;background:none;border:0;text-align:left}
+.assistant .when small{display:block;color:var(--mut);font-size:11px;font-weight:400;margin-top:1px}
 .assistant .what{flex:1;word-break:break-word;font-size:15px}
 .assistant .what small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .assistant .more{color:var(--mut);font-size:13px;margin:10px 0 0}
@@ -91,15 +92,18 @@ textarea:focus,input:focus{border-color:var(--ac)}
 @media(min-width:1000px){.grid{columns:4}}
 .note{break-inside:avoid;margin:0 0 12px;border-radius:18px;padding:16px;color:#e9f4ec;position:relative;cursor:pointer;text-align:left;width:100%;border:1px solid #ffffff14;font:inherit;background-size:cover;background-position:center;transition:transform .15s}
 .note:active{transform:scale(.985)}
-.note h4{margin:0 28px 5px 0;font-size:15.5px;font-weight:650;word-break:break-word}
+.note h4{margin:0 36px 5px 0;font-size:15.5px;font-weight:650;word-break:break-word}
 .note p{margin:0;white-space:pre-wrap;word-break:break-word;font-size:14.5px;opacity:.88}
 .note .meta{margin-top:12px;font-size:11.5px;opacity:.6;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.note.checkable h4{margin-right:70px}
+.note.no-title p{margin-right:36px}
 .note.done h4,.note.done p{text-decoration:line-through;opacity:.45}
 .note.has-photo{color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 8px #0009}
 .note.has-photo .meta{opacity:.85}
 .note .pin-flag{position:absolute;top:12px;left:14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 .note.has-pin{padding-top:32px}
-.chk{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;border:1.5px solid #ffffff33;background:#00000033;padding:0;font-size:14px;line-height:1;color:#e9f4ec;z-index:1;backdrop-filter:blur(3px)}
+.dots{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#00000033;color:#e9f4ec;font-size:20px;line-height:1;padding:0;z-index:2;backdrop-filter:blur(3px)}
+.chk{position:absolute;top:11px;right:46px;width:26px;height:26px;border-radius:50%;border:1.5px solid #ffffff33;background:#00000033;padding:0;font-size:14px;line-height:1;color:#e9f4ec;z-index:1;backdrop-filter:blur(3px)}
 .chk.done{background:var(--ac);border-color:var(--ac);color:#04120a}
 .has-photo .chk{border-color:#ffffff88;background:#00000033;color:#fff}
 .has-photo .chk.done{background:var(--ac);border-color:var(--ac);color:#0c2416}
@@ -134,13 +138,14 @@ nav .count{position:absolute;top:5px;left:calc(50% + 7px);background:var(--ac);c
 .preview input::placeholder,.preview textarea::placeholder{color:inherit;opacity:.45}
 .preview input:focus,.preview textarea:focus{border:0;box-shadow:none}
 .sheet label.lbl{display:block;font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px}
-.sheet input[type=date]{background:var(--bg)}
+.sheet input[type=date],.sheet input[type=datetime-local]{background:var(--bg)}
 .pal{display:flex;gap:9px;flex-wrap:wrap}
 .pal i{width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px #0002;padding:0}
 .pal i.on{border-color:var(--ink);transform:scale(1.08)}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;padding:9px 0;font-size:13.5px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--mut)}
 .seg button.on{background:var(--ac);color:#04120a;border-color:var(--ac);font-weight:650}
+.seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 0 28%}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .photo-row{display:flex;gap:8px;flex-wrap:wrap}
 .photo-row .btn{padding:10px 16px;font-size:14px}
@@ -232,6 +237,38 @@ nav .count{position:absolute;top:5px;left:calc(50% + 7px);background:var(--ac);c
   </div>
 </div>
 
+<!-- Opções do post-it (três pontinhos) -->
+<div class="modal" id="note-menu" role="dialog" aria-modal="true" aria-label="Opções do post-it">
+  <div class="sheet">
+    <h3 id="menu-title">Post-it</h3>
+    <p class="desc" id="menu-desc"></p>
+    <button class="btn menu-btn" data-menu-action="edit">Editar<small>Título, texto, cor, foto e prazo</small></button>
+    <button class="btn menu-btn" data-menu-action="plan" id="menu-plan">Alterar horário<small>Horário sugerido pelo assistente</small></button>
+    <button class="btn menu-btn" data-menu-action="pin" id="menu-pin">Fixar no topo</button>
+    <button class="btn menu-btn" data-menu-action="done" id="menu-done">Concluir</button>
+    <button class="btn menu-btn danger" data-menu-action="delete">Excluir<small>Apaga este post-it (dá para desfazer)</small></button>
+    <button class="btn menu-btn" id="menu-close" style="text-align:center">Fechar</button>
+  </div>
+</div>
+
+<!-- Alterar horário sugerido -->
+<div class="modal" id="schedule" role="dialog" aria-modal="true" aria-label="Alterar horário">
+  <div class="sheet">
+    <h3>Alterar horário</h3>
+    <p class="desc" id="sched-desc"></p>
+    <label class="lbl" for="sched-at">Quando</label>
+    <input type="datetime-local" id="sched-at">
+    <label class="lbl">Duração</label>
+    <div class="seg wrap" id="sched-durs"></div>
+    <p class="desc" style="margin-top:14px">O horário que você escolher fica salvo neste post-it e vale também para a Agenda e os lembretes.</p>
+    <button class="btn menu-btn" id="sched-clear" style="display:none">Voltar à sugestão do assistente</button>
+    <div class="row">
+      <button class="btn" id="sched-cancel">Cancelar</button>
+      <button class="btn pri" id="sched-save">Salvar horário</button>
+    </div>
+  </div>
+</div>
+
 <!-- Ajustes / backup -->
 <div class="modal" id="settings" role="dialog" aria-modal="true" aria-label="Ajustes">
   <div class="sheet">
@@ -249,7 +286,7 @@ nav .count{position:absolute;top:5px;left:calc(50% + 7px);background:var(--ac);c
     </div>
     <p class="desc" style="margin-top:10px">Com o endereço configurado, o foco verifica sozinho ao abrir e avisa quando houver versão nova.</p>
     <button class="btn menu-btn" id="settings-close" style="text-align:center">Fechar</button>
-    <p class="version">foco v3.0</p>
+    <p class="version">foco v3.1</p>
   </div>
 </div>
 
@@ -267,10 +304,11 @@ const PRIO_COLOR={1:'#8fae99',2:'#d9b45b',3:'#d96a61'};
 const DIMS=[[0.18,'Leve'],[0.38,'Média'],[0.58,'Forte']];
 const KEY='foco_v2';
 
-const VERSION_CODE=12,VERSION_NAME='3.0';
+const VERSION_CODE=13,VERSION_NAME='3.1';
 const DEFAULT_UPDATE_URL='https://raw.githubusercontent.com/Fleps21/foco/main/update.json';
 let S={notes:[],tab:'foco',assistant:{tarefa:true,meta:true,ideia:true},reminders:false,updateUrl:DEFAULT_UPDATE_URL};
 let editing=null,draft=null,found=[],query='',filter='todas',toastTimer=null,undoAction=null;
+let menuNoteId=null,schedNoteId=null,schedMins=30;
 
 /* ---------- persistência (migra v1 e versões anteriores) ---------- */
 function normalize(n){
@@ -279,7 +317,10 @@ function normalize(n){
     bg:(typeof n.bg==='string'&&n.bg.startsWith('data:image/')&&n.bg.length<1200000)?n.bg:'',
     bgDim:DIMS.some(d=>d[0]===n.bgDim)?n.bgDim:0.38,
     prio:[1,2,3].includes(n.prio)?n.prio:1,done:!!n.done,pinned:!!n.pinned,
-    due:n.due||'',createdAt:n.createdAt||Date.now(),updatedAt:n.updatedAt||Date.now(),doneAt:n.doneAt||null};
+    due:n.due||'',
+    planAt:(typeof n.planAt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(n.planAt))?n.planAt:'',
+    planMins:(Number.isInteger(n.planMins)&&n.planMins>=5&&n.planMins<=480)?n.planMins:0,
+    createdAt:n.createdAt||Date.now(),updatedAt:n.updatedAt||Date.now(),doneAt:n.doneAt||null};
 }
 function load(){
   try{
@@ -407,6 +448,21 @@ function taskReason(n){
   return estimateMinutes(n)+' min estimados';
 }
 const fmtTime=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const planDate=n=>{if(!n||!n.planAt)return null;const d=new Date(n.planAt);return isNaN(d)?null:d};
+const planMinsOf=(n,fallback)=>n.planMins||fallback;
+function dayDiff(d){
+  return Math.round((new Date(dayKey(d)+'T12:00:00')-new Date(todayKey()+'T12:00:00'))/86400000);
+}
+function whenLabel(d){
+  const diff=dayDiff(d);
+  const day=diff===0?'hoje':diff===1?'amanhã':diff===-1?'ontem'
+    :d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+  return day+' às '+fmtTime(d);
+}
+function whenButton(n,label){
+  const custom=!!planDate(n);
+  return `<button class="when" data-plan="${n.id}" aria-label="Alterar horário de ${esc(n.title||n.body)}">${label} ✎${custom?'<small>seu horário</small>':''}</button>`;
+}
 function planStart(){
   const now=new Date(),start=new Date(now);
   start.setSeconds(0,0);
@@ -422,29 +478,45 @@ function planTasks(){
   const open=S.notes.filter(n=>n.type==='tarefa'&&!n.done)
     .sort((a,b)=>taskScore(b)-taskScore(a)||(a.due||'9999').localeCompare(b.due||'9999'));
   const{start,label}=planStart();
-  let cursor=new Date(start);const plan=[];
-  for(const n of open){
+  // Horários que você alterou ficam fixos; o assistente encaixa o resto ao redor.
+  const chosen=open.filter(n=>planDate(n))
+    .sort((a,b)=>planDate(a)-planDate(b)).slice(0,5)
+    .map(n=>{const mins=planMinsOf(n,estimateMinutes(n)),st=planDate(n);
+      return{n,start:st,end:new Date(st.getTime()+mins*60000),mins}});
+  const plan=[...chosen];
+  let cursor=new Date(start);
+  for(const n of open.filter(n=>!planDate(n))){
     if(plan.length>=5)break;
     const mins=estimateMinutes(n);
-    let end=new Date(cursor.getTime()+mins*60000);
-    if(cursor.getHours()<12&&end.getHours()>=13){cursor.setHours(13,0,0,0);end=new Date(cursor.getTime()+mins*60000)}
+    let moved=true;
+    while(moved){
+      moved=false;
+      const end=new Date(cursor.getTime()+mins*60000);
+      if(cursor.getHours()<12&&end.getHours()>=13){cursor.setHours(13,0,0,0);moved=true;continue}
+      const clash=chosen.find(b=>cursor<b.end&&end>b.start);
+      if(clash){cursor=new Date(clash.end.getTime()+5*60000);moved=true}
+    }
     if(cursor.getHours()>=22)break;
+    const end=new Date(cursor.getTime()+mins*60000);
     plan.push({n,start:new Date(cursor),end,mins});
     cursor=new Date(end.getTime()+(mins>=45?10:5)*60000);
   }
+  plan.sort((a,b)=>a.start-b.start);
   return{open,plan,label};
 }
 function assistantTasks(){
   const{open,plan,label}=planTasks();
   if(!open.length)return'';
-  const rows=plan.map(({n,start,end,mins})=>`<li><span class="when">${fmtTime(start)}–${fmtTime(end)}</span>
-      <span class="what">${esc(n.title||n.body)}<small>${taskReason(n)} · ${mins} min</small></span></li>`).join('');
+  const rows=plan.map(({n,start,end,mins})=>{
+    const prefix=dayDiff(start)===0?'':whenLabel(start).replace(/ às .*$/,'')+' ';
+    return `<li>${whenButton(n,prefix+fmtTime(start)+'–'+fmtTime(end))}
+      <span class="what">${esc(n.title||n.body)}<small>${taskReason(n)} · ${mins} min</small></span></li>`}).join('');
   const rest=open.length-plan.length;
   return assistantCard('tarefa','Ordem sugerida',
-    `Começando ${label}, pelo que vence primeiro. Horários são sugestões — ajuste ao seu ritmo.`,
+    `Começando ${label}, pelo que vence primeiro. Toque num horário para alterar.`, 
     `<ol>${rows}</ol>`+(rest>0?`<p class="more">+ ${rest} ${rest===1?'tarefa fica':'tarefas ficam'} para depois. Uma de cada vez.</p>`:''));
 }
-function goalPlan(n){
+function goalPlanBase(n){
   const t=noteText(n);
   if(/aprender|estudar|inglês|espanhol|curso|violão|piano/.test(t))
     return{step:'Uma sessão curta de estudo, celular longe',days:[1,2,3,4,5],hour:19,mins:30,routine:'seg a sex'};
@@ -460,20 +532,25 @@ function goalPlan(n){
     return{step:'Pesquisar um item da viagem: passagem, hospedagem ou roteiro',days:[6],hour:10,mins:30,routine:'todo sábado'};
   return{step:'Dar o menor próximo passo possível',days:[1,3,5],hour:19,mins:30,routine:'seg, qua e sex'};
 }
-function nextSessionDate(plan){
-  const now=new Date();
+function goalPlan(n){
+  const plan=goalPlanBase(n);
+  if(n.planMins)plan.mins=n.planMins;
+  return plan;
+}
+function nextSessionDate(plan,n){
+  const now=new Date(),custom=n?planDate(n):null;
+  if(custom&&custom>now)return custom;
+  // Se o horário escolhido já passou, a rotina continua nele nos próximos dias.
+  const hour=custom?custom.getHours():plan.hour,minute=custom?custom.getMinutes():0;
   for(let i=0;i<8;i++){
-    const d=new Date(now);d.setDate(d.getDate()+i);d.setHours(plan.hour,0,0,0);
+    const d=new Date(now);d.setDate(d.getDate()+i);d.setHours(hour,minute,0,0);
     if(plan.days.includes(d.getDay())&&d>now)return d;
   }
   return null;
 }
-function nextSession(plan){
-  const d=nextSessionDate(plan);
-  if(!d)return'';
-  const diff=Math.round((new Date(dayKey(d)+'T12:00:00')-new Date(todayKey()+'T12:00:00'))/86400000);
-  const when=diff===0?'hoje':diff===1?'amanhã':d.toLocaleDateString('pt-BR',{weekday:'short'});
-  return when+' às '+fmtTime(d);
+function nextSession(plan,n){
+  const d=nextSessionDate(plan,n);
+  return d?whenLabel(d):'';
 }
 function assistantGoals(){
   const open=S.notes.filter(n=>n.type==='meta'&&!n.done)
@@ -481,12 +558,12 @@ function assistantGoals(){
   if(!open.length)return'';
   const rows=open.slice(0,3).map(n=>{
     const plan=goalPlan(n);
-    return `<li><span class="when">${nextSession(plan)}</span>
+    return `<li>${whenButton(n,nextSession(plan,n))}
       <span class="what">${esc(n.title||n.body)}<small>Próximo passo: ${plan.step} · ${plan.mins} min · rotina ${plan.routine}</small></span></li>`;
   }).join('');
   const rest=open.length-3;
   return assistantCard('meta','Próximos passos',
-    'Meta grande se vence em sessões pequenas e regulares. Sugestão de rotina para cada uma:',
+    'Meta grande se vence em sessões pequenas e regulares. Toque num horário para alterar:',
     `<ol>${rows}</ol>`+(rest>0?`<p class="more">+ ${rest} ${rest===1?'meta esperando':'metas esperando'}. Foque nestas primeiro.</p>`:''));
 }
 function ideaStep(n){
@@ -497,15 +574,23 @@ function ideaStep(n){
   if(/criar|inventar|montar/.test(t))return'Fazer um protótipo bem simples, só para testar';
   return'Escrever o que falta para tirar do papel';
 }
+function ideaDefaultDate(){
+  const d=new Date();
+  if(d.getHours()<19)d.setHours(19,0,0,0);
+  else{d.setDate(d.getDate()+1);d.setHours(10,0,0,0)}
+  return d;
+}
 function assistantIdea(){
   const ideas=S.notes.filter(n=>n.type==='ideia');
   if(!ideas.length)return'';
   const pick=[...ideas].sort((a,b)=>(b.pinned-a.pinned)||(a.createdAt-b.createdAt))[0];
-  const when=new Date().getHours()<19?'hoje às 19:00':'amanhã às 10:00';
+  const custom=planDate(pick);
+  const when=(custom&&custom>new Date())?custom:ideaDefaultDate();
+  const mins=planMinsOf(pick,15);
   return assistantCard('ideia','Para amadurecer',
-    'Uma ideia de cada vez, sem compromisso:',
-    `<ol><li><span class="when">${when}</span>
-      <span class="what">${esc(pick.title||pick.body)}<small>${ideaStep(pick)} · só 15 min</small></span></li></ol>`);
+    'Uma ideia de cada vez, sem compromisso. Toque no horário para alterar:',
+    `<ol><li>${whenButton(pick,whenLabel(when))}
+      <span class="what">${esc(pick.title||pick.body)}<small>${ideaStep(pick)} · só ${mins} min</small></span></li></ol>`);
 }
 function assistantCard(tab,title,why,body){
   if(!S.assistant[tab])
@@ -562,16 +647,24 @@ function agendaEvents(){
   const events=[],plan=new Map(planTasks().plan.map(p=>[p.n.id,p]));
   for(const n of S.notes){
     if(n.done)continue;
-    if(n.type==='tarefa'&&n.due){
+    if(n.type==='tarefa'&&(n.due||planDate(n))){
       const p=plan.get(n.id);
       let start,end;
-      if(p&&(daysUntil(n.due)<=1)){start=p.start;end=p.end}
+      if(planDate(n)){start=planDate(n);end=new Date(start.getTime()+planMinsOf(n,estimateMinutes(n))*60000)}
+      else if(p&&(daysUntil(n.due)<=1)){start=p.start;end=p.end}
       else{start=new Date(n.due+'T09:00:00');end=new Date(start.getTime()+estimateMinutes(n)*60000)}
       events.push({uid:'tarefa-'+n.id,start,end,title:n.title||n.body,
         desc:(n.body?n.body+'\n':'')+'Tarefa do foco · '+taskReason(n)});
     }
+    if(n.type==='ideia'&&planDate(n)&&planDate(n)>new Date()){
+      const start=planDate(n);
+      events.push({uid:'ideia-'+n.id,start,
+        end:new Date(start.getTime()+planMinsOf(n,15)*60000),
+        title:'Ideia: '+(n.title||n.body),
+        desc:ideaStep(n)+'\nIdeia do foco'});
+    }
     if(n.type==='meta'){
-      const gp=goalPlan(n),start=nextSessionDate(gp);
+      const gp=goalPlan(n),start=nextSessionDate(gp,n);
       if(start)events.push({uid:'meta-'+n.id,start,
         end:new Date(start.getTime()+gp.mins*60000),
         title:'Meta: '+(n.title||n.body),
@@ -596,7 +689,7 @@ function reminderList(){
     if(at<=now)continue;
     let hash=0;for(const c of ev.uid)hash=(hash*31+c.charCodeAt(0))|0;
     list.push({id:Math.abs(hash)%1000000000+1,
-      title:'foco · '+(ev.uid.startsWith('meta-')?'meta':'tarefa'),
+      title:'foco · '+(ev.uid.startsWith('meta-')?'meta':ev.uid.startsWith('ideia-')?'ideia':'tarefa'),
       body:ev.title+' às '+fmtTime(ev.start),at});
     if(list.length>=50)break;
   }
@@ -620,7 +713,12 @@ function toggleReminders(){
 function renderActions(){
   if(S.tab==='ideia'){
     const qtd=S.notes.filter(n=>n.type==='ideia').length;
-    return qtd?`<div class="actions"><button class="btn" id="export-drive">Exportar ideias para o Drive</button></div>`:'';
+    if(!qtd)return'';
+    const scheduled=agendaEvents().some(ev=>ev.uid.startsWith('ideia-'));
+    return `<div class="actions"><button class="btn" id="export-drive">Exportar ideias para o Drive</button>
+      ${scheduled?`<button class="btn" id="export-agenda">Enviar para a Agenda do Google</button>
+      <button class="btn ${S.reminders?'on':''}" id="toggle-reminders" aria-pressed="${S.reminders}">
+        Lembretes ${S.reminders?'ligados':'desligados'}</button>`:''}</div>`;
   }
   if(S.tab==='tarefa'||S.tab==='meta'){
     const dated=agendaEvents().length;
@@ -640,9 +738,11 @@ function noteHTML(n){
   const meta=[`<span>${fmtWhen(n.createdAt)}</span>`];
   if(checkable&&!n.done&&n.prio>1)meta.push(`<span class="prio-dot" style="background:${PRIO_COLOR[n.prio]}"></span><span>${PRIO_NAME[n.prio]}</span>`);
   if(due&&!n.done)meta.push(`<span class="due-chip ${due.cls}">${due.label}</span>`);
+  if(planDate(n)&&!n.done)meta.push(`<span class="due-chip">◷ ${whenLabel(planDate(n))}</span>`);
   if(n.done&&n.doneAt)meta.push(`<span>✓ ${fmtWhen(n.doneAt)}</span>`);
-  return `<article class="note ${n.done?'done':''} ${n.bg?'has-photo':''} ${n.pinned?'has-pin':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="Abrir nota ${esc(n.title||n.body)}" style="${bgStyle(n)}">
-    ${n.pinned?'<span class="pin-flag">Fixado</span>':''}${chk}
+  return `<article class="note ${n.done?'done':''} ${n.bg?'has-photo':''} ${n.pinned?'has-pin':''} ${checkable?'checkable':''} ${n.title?'':'no-title'}" data-id="${n.id}" tabindex="0" role="button" aria-label="Abrir nota ${esc(n.title||n.body)}" style="${bgStyle(n)}">
+    ${n.pinned?'<span class="pin-flag">Fixado</span>':''}
+    <button class="dots" data-menu="${n.id}" aria-label="Opções do post-it ${esc(n.title||n.body)}" aria-haspopup="dialog">⋮</button>${chk}
     ${n.title?`<h4>${esc(n.title)}</h4>`:''}${n.body?`<p>${esc(n.body)}</p>`:''}
     <div class="meta">${meta.join('')}</div></article>`;
 }
@@ -777,9 +877,13 @@ document.addEventListener('click',e=>{
   if(id==='export-drive'){exportIdeas();return}
   if(id==='export-agenda'){exportAgenda();return}
   if(id==='toggle-reminders'){toggleReminders();return}
-  const t=e.target.closest('[data-tab],[data-chk],[data-id],[data-rm],[data-cycle],[data-col],[data-typ],[data-prio],[data-dim],[data-filter],[data-assistant]');
+  const t=e.target.closest('[data-tab],[data-chk],[data-id],[data-rm],[data-cycle],[data-col],[data-typ],[data-prio],[data-dim],[data-filter],[data-assistant],[data-menu],[data-plan],[data-menu-action],[data-sched-min]');
   if(!t)return;
-  if(t.dataset.tab){S.tab=t.dataset.tab;query='';filter='todas';save();render();window.scrollTo({top:0})}
+  if(t.dataset.menuAction){menuAction(t.dataset.menuAction)}
+  else if(t.dataset.menu){e.stopPropagation();openNoteMenu(t.dataset.menu)}
+  else if(t.dataset.plan){openSchedule(t.dataset.plan)}
+  else if(t.dataset.schedMin){schedMins=+t.dataset.schedMin;paintSchedDurs();buzz()}
+  else if(t.dataset.tab){S.tab=t.dataset.tab;query='';filter='todas';save();render();window.scrollTo({top:0})}
   else if(t.dataset.chk){e.stopPropagation();toggleDone(t.dataset.chk)}
   else if(t.dataset.rm){found=found.filter(x=>x.id!==t.dataset.rm);renderFound()}
   else if(t.dataset.cycle){const x=found.find(x=>x.id===t.dataset.cycle);x.type=TYPE_ORDER[(TYPE_ORDER.indexOf(x.type)+1)%3];renderFound()}
@@ -792,10 +896,96 @@ document.addEventListener('click',e=>{
   else if(t.dataset.id){openModal(t.dataset.id)}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeModal();$('settings').classList.remove('show')}
+  if(e.key==='Escape'){closeModal();closeNoteMenu();closeSchedule();$('settings').classList.remove('show')}
   if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('note'))openModal(e.target.dataset.id);
   if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.col){draft.color=e.target.dataset.col;paintModal()}
 });
+
+/* ---------- opções do post-it (três pontinhos) ---------- */
+function openNoteMenu(id){
+  const n=S.notes.find(n=>n.id===id);if(!n)return;
+  menuNoteId=id;buzz();
+  $('menu-title').textContent=n.title||n.body||'Post-it';
+  $('menu-desc').textContent=TNAME[n.type]
+    +(planDate(n)?' · ◷ '+whenLabel(planDate(n)):' · horário sugerido pelo assistente');
+  $('menu-plan').firstChild.textContent=planDate(n)?'Alterar horário':'Definir horário';
+  $('menu-pin').textContent=n.pinned?'Desfixar do topo':'Fixar no topo';
+  const done=$('menu-done');
+  done.style.display=(n.type==='tarefa'||n.type==='meta')?'block':'none';
+  done.textContent=n.done?'Reabrir':'Concluir';
+  $('note-menu').classList.add('show');
+}
+function closeNoteMenu(){$('note-menu').classList.remove('show');menuNoteId=null}
+function menuAction(action){
+  const id=menuNoteId,n=S.notes.find(n=>n.id===id);
+  closeNoteMenu();
+  if(!n)return;
+  if(action==='edit')openModal(id);
+  else if(action==='plan')openSchedule(id);
+  else if(action==='pin'){
+    n.pinned=!n.pinned;n.updatedAt=Date.now();save();render();buzz();
+    toast(n.pinned?'Fixado no topo':'Desfixado');
+  }
+  else if(action==='done')toggleDone(id);
+  else if(action==='delete')deleteNote(id);
+}
+$('menu-close').onclick=closeNoteMenu;
+$('note-menu').addEventListener('click',e=>{if(e.target.id==='note-menu')closeNoteMenu()});
+
+/* ---------- alterar o horário sugerido ---------- */
+const toLocalInput=d=>dayKey(d)+'T'+fmtTime(d);
+function defaultSchedule(n){
+  if(planDate(n))return{start:planDate(n),
+    mins:planMinsOf(n,n.type==='ideia'?15:n.type==='meta'?goalPlan(n).mins:estimateMinutes(n))};
+  if(n.type==='tarefa'){
+    const p=planTasks().plan.find(p=>p.n.id===n.id);
+    return p?{start:p.start,mins:p.mins}:{start:planStart().start,mins:estimateMinutes(n)};
+  }
+  if(n.type==='meta'){
+    const gp=goalPlan(n);
+    return{start:nextSessionDate(gp,n)||ideaDefaultDate(),mins:gp.mins};
+  }
+  return{start:ideaDefaultDate(),mins:15};
+}
+function paintSchedDurs(){
+  const opts=[...new Set([15,30,45,60,90,schedMins])].sort((a,b)=>a-b);
+  $('sched-durs').innerHTML=opts.map(m=>
+    `<button data-sched-min="${m}" class="${m===schedMins?'on':''}">${m} min</button>`).join('');
+}
+function openSchedule(id){
+  const n=S.notes.find(n=>n.id===id);if(!n)return;
+  schedNoteId=id;buzz();
+  const def=defaultSchedule(n);
+  schedMins=def.mins;
+  $('sched-desc').textContent=(n.title||n.body||TNAME[n.type])
+    +(planDate(n)?' — hoje está no seu horário.':' — o assistente sugeriu este horário; mude para o que funciona para você.');
+  $('sched-at').value=toLocalInput(def.start);
+  $('sched-clear').style.display=planDate(n)?'block':'none';
+  paintSchedDurs();
+  $('schedule').classList.add('show');
+}
+function closeSchedule(){$('schedule').classList.remove('show');schedNoteId=null}
+$('sched-cancel').onclick=closeSchedule;
+$('schedule').addEventListener('click',e=>{if(e.target.id==='schedule')closeSchedule()});
+$('sched-save').onclick=()=>{
+  const n=S.notes.find(n=>n.id===schedNoteId);if(!n){closeSchedule();return}
+  const value=$('sched-at').value,d=new Date(value);
+  if(!value||isNaN(d)){toast('Escolha o dia e o horário');return}
+  const prev={planAt:n.planAt,planMins:n.planMins};
+  n.planAt=value;n.planMins=schedMins;n.updatedAt=Date.now();
+  if(!save()){n.planAt=prev.planAt;n.planMins=prev.planMins;return}
+  closeSchedule();render();buzz(20);
+  toast('Horário alterado para '+whenLabel(d),()=>{
+    n.planAt=prev.planAt;n.planMins=prev.planMins;save();render()});
+};
+$('sched-clear').onclick=()=>{
+  const n=S.notes.find(n=>n.id===schedNoteId);if(!n){closeSchedule();return}
+  const prev={planAt:n.planAt,planMins:n.planMins};
+  n.planAt='';n.planMins=0;n.updatedAt=Date.now();save();
+  closeSchedule();render();buzz();
+  toast('Voltou à sugestão do assistente',()=>{
+    n.planAt=prev.planAt;n.planMins=prev.planMins;save();render()});
+};
 
 /* ---------- foto de fundo ---------- */
 function processPhoto(file){
@@ -942,6 +1132,8 @@ window.__focoVoice=text=>{
 window.__focoVoiceState=on=>{setMic(!!on);if(on)voiceHint('Ouvindo... pode falar')};
 window.__focoVoiceError=msg=>{setMic(false);voiceHint(msg||'Não consegui acessar o microfone. Use o do teclado.',true)};
 window.__focoBack=()=>{
+  if($('schedule').classList.contains('show')){closeSchedule();return true}
+  if($('note-menu').classList.contains('show')){closeNoteMenu();return true}
   if($('modal').classList.contains('show')){closeModal();return true}
   if($('settings').classList.contains('show')){$('settings').classList.remove('show');return true}
   if(S.tab!=='foco'){S.tab='foco';save();render();return true}
