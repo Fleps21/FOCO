@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#030604">
 <title>foco</title>
 <meta name="description" content="Post-its simples para tarefas, ideias e metas. Você escreve ou fala, o foco organiza. Personalize cada post-it com cor ou foto de fundo. Funciona offline.">
 <style>
@@ -249,72 +249,6 @@ nav button{padding:8px 0 9px}
 nav button b{display:grid;place-items:center;width:38px;height:30px;margin:0 auto 2px;border-radius:4px}
 nav button.on b{background:var(--ac);color:#04120a;font-weight:700}
 nav button.on::after{display:none}
-
-/* ---------- v3.5: colorido, igual à referência ---------- */
-:root{--bg:#f4f0ff;--surface:#ffffff;--line:#e3d9ff;--ink:#241238;--mut:#756a94;
-  --ac:#7c3aed;--danger:#e11d48;--warn:#f59e0b}
-body{background:var(--bg)}
-header{background:#8b5cf6;border-color:#8b5cf6;color:#fff}
-header h1 i{color:#fbbf24}
-header .date{color:#ede9fe}
-.brand-mark{background:#fbbf24;color:#7c2d12}
-.brand-shapes i{border-color:#fbbf2466}
-.brand-shapes i:nth-child(1){background:#f59e0b}
-.brand-shapes i:nth-child(2){background:#ec489955}
-.brand-shapes i:nth-child(3){background:#22c55e}
-.text-btn{color:#fff}
-.day-banner{background:#7c3aed;border-color:#7c3aed;color:#ede9fe;justify-content:center}
-.day-banner b{color:#fff}
-.day-banner span{color:#fbbf24;margin-left:4px}
-.panel,.assistant{border-left-color:#f59e0b;background:#fff}
-.today{border-top-color:#ec4899;background:#fff}
-textarea,input[type=text],input[type=search],input[type=date],input[type=datetime-local]{
-  background:#faf8ff;color:var(--ink);color-scheme:light}
-.btn{background:#fff;color:var(--ink)}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
-.btn.danger{color:#be123c;border-color:#fecdd3;background:#fff1f2}
-.chip{background:#fff}
-.chip.on,.seg button.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.search-wrap input{background:#fff}
-.note{color:var(--ink);border-color:#00000014}
-.note.has-photo{color:#fff}
-.note-icon{background:#ffffffcc;border-color:#00000010}
-.note.has-photo .note-icon{background:#00000055}
-.note .meta{border-top-color:#00000014}
-.dots,.chk{background:#ffffffcc;color:#5b21b6;border:1px solid #00000010}
-.chk.done{background:#22c55e;border-color:#22c55e;color:#fff}
-.due-chip{background:#ede9fe;color:#5b21b6}
-.due-chip.late{background:#e11d48;color:#fff}
-.due-chip.now{background:#fbbf24;color:#78350f}
-.row-icon{background:#f5f0ff}
-.assistant .when{color:var(--ac)}
-.assistant-head .dot{background:#f59e0b}
-.section-label::before{background:#ec4899}
-.quick button{background:#fff}
-.today .progress{background:#ede9fe}
-.today .progress i{background:#22c55e}
-.mini-chk{border-color:#c4b5fd;color:#16a34a}
-.tag{color:var(--ac);background:#f5f0ff}
-nav{background:#ffffff;border-top-color:var(--line)}
-nav button.on b{background:var(--ac);color:#fff}
-nav .count{background:#f97316;color:#fff}
-.fab{background:#f97316;color:#fff}
-.sheet{background:#fff;border-top-color:#f59e0b}
-.preview{color:var(--ink);border-color:#00000014}
-.preview.has-photo{color:#fff}
-.pal i.on{border-color:#241238}
-.pin-toggle.on{border-color:var(--ac);color:var(--ac);background:#f5f0ff}
-.toast{background:#3b0764;color:#fff;border-color:#3b0764}
-.toast button{color:#fbbf24}
-.update-banner{background:#ede9fe;border-color:var(--ac)}
-.update-banner button{background:var(--ac);color:#fff}
-.update-banner .dismiss{background:none;color:var(--mut)}
-.actions .btn.on{border-color:#22c55e;color:#15803d;background:#f0fdf4}
-#splash{background:#7c3aed}
-.splash-word{color:#fff}
-.splash-word span{color:#fbbf24}
-.splash-bar{background:#ffffff55}
-.splash-bar i{background:#fbbf24}
 </style>
 </head>
 <body>
@@ -445,7 +379,7 @@ nav .count{background:#f97316;color:#fff}
     </div>
     <p class="desc" style="margin-top:10px">Com o endereço configurado, o foco verifica sozinho ao abrir e avisa quando houver versão nova.</p>
     <button class="btn menu-btn" id="settings-close" style="text-align:center">Fechar</button>
-    <p class="version">foco v3.5</p>
+    <p class="version">foco v3.6</p>
   </div>
 </div>
 
@@ -453,10 +387,10 @@ nav .count{background:#f97316;color:#fff}
 
 <script>
 "use strict";
-const COLORS=['#ede9fe','#fce7f3','#ffedd5','#fef9c3','#dcfce7','#dbeafe','#ccfbf1','#fee2e2','#e0e7ff','#fef3c7','#d1fae5','#f3e8ff'];
-const OLD_COLORS=['#12291b','#17351f','#0f2e26','#1b3a24','#243d1e','#123324','#1e4028','#2a4423','#0e2a1e','#33451f','#183d2c','#0a1f14'];
+const COLORS=['#12291b','#17351f','#0f2e26','#1b3a24','#243d1e','#123324','#1e4028','#2a4423','#0e2a1e','#33451f','#183d2c','#0a1f14'];
+const PASTEL_COLORS=['#ede9fe','#fce7f3','#ffedd5','#fef9c3','#dcfce7','#dbeafe','#ccfbf1','#fee2e2','#e0e7ff','#fef3c7','#d1fae5','#f3e8ff'];
 const mapColor=(c,type)=>COLORS.includes(c)?c
-  :OLD_COLORS.includes(c)?COLORS[OLD_COLORS.indexOf(c)]
+  :PASTEL_COLORS.includes(c)?COLORS[PASTEL_COLORS.indexOf(c)]
   :COLORS[TYPE_COLOR[type]||0];
 const TABS=[['foco','◎','Foco'],['ideia','◇','Ideias'],['tarefa','✓','Tarefas'],['meta','☆','Metas']];
 const TNAME={ideia:'Ideia',tarefa:'Tarefa',meta:'Meta'};
@@ -467,7 +401,7 @@ const PRIO_COLOR={1:'#8fae99',2:'#d9b45b',3:'#d96a61'};
 const DIMS=[[0.18,'Leve'],[0.38,'Média'],[0.58,'Forte']];
 const KEY='foco_v2';
 
-const VERSION_CODE=17,VERSION_NAME='3.5';
+const VERSION_CODE=18,VERSION_NAME='3.6';
 const DEFAULT_UPDATE_URL='https://raw.githubusercontent.com/Fleps21/foco/main/update.json';
 let S={notes:[],tab:'foco',assistant:{tarefa:true,meta:true,ideia:true},reminders:false,updateUrl:DEFAULT_UPDATE_URL};
 let editing=null,draft=null,found=[],query='',filter='todas',toastTimer=null,undoAction=null;

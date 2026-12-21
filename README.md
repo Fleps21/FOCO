@@ -13,14 +13,13 @@ pensando e o FOCO separa em **Tarefas**, **Ideias** e **Metas**.
   futuras atualizações do app precisam ser assinadas com a mesma chave,
   senão o Android exige desinstalar antes (e os post-its se perdem).
 
-## v3.5 — colorido, igual à referência
+## v3.6 — volta ao visual da v3.4
 
-- Felipe escolheu mais colorido: fundo lilás claro, topo roxo com
-  formas laranja/rosa/verde, faixa do dia roxa, cards brancos e
-  post-its em cores pastel (roxo, rosa, laranja, amarelo, verde, azul;
-  as cores antigas em verde escuro viram a cor nova da mesma posição,
-  sem perder a escolha de cada post-it), botão + laranja e abertura
-  roxa com FOCO. branco e ponto amarelo.
+- Felipe não gostou do colorido da v3.5 e pediu para voltar: visual
+  exatamente o da v3.4 (preto e verde escuro, formato rotina, cantos
+  retos, abertura preta deslizando). O número sobe para 3.6 só para o
+  app aceitar a atualização; as cores pastel salvas na v3.5 voltam
+  para o verde escuro da mesma posição.
 
 ## v3.4 — formato rotina
 
