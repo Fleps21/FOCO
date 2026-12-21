@@ -13,6 +13,13 @@ pensando e o FOCO separa em **Tarefas**, **Ideias** e **Metas**.
   futuras atualizações do app precisam ser assinadas com a mesma chave,
   senão o Android exige desinstalar antes (e os post-its se perdem).
 
+## v3.2 — abertura animada + visual quadrado
+
+- Ao abrir, **FOCO.** entra da direita para a esquerda, pausa e a tela
+  sai para a esquerda (toque para pular; respeita "reduzir movimento").
+- Layout quadrado: post-its, botões, campos, etiquetas, menu inferior e
+  botão + com cantos retos, sem pílulas, círculos, sombras ou desfoque.
+
 ## v3.1 — horário alterável + menu do post-it
 
 - Toque num horário sugerido pelo assistente (Tarefas, Metas ou Ideias)
