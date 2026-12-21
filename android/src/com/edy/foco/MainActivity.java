@@ -84,12 +84,13 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window w = getWindow();
-        w.setStatusBarColor(Color.BLACK);
-        w.setNavigationBarColor(Color.BLACK);
-        w.getDecorView().setSystemUiVisibility(0);
+        w.setStatusBarColor(Color.parseColor("#7c3aed"));
+        w.setNavigationBarColor(Color.WHITE);
+        w.getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#030604"));
+        web.setBackgroundColor(Color.parseColor("#f4f0ff"));
 
         FrameLayout root = new FrameLayout(this);
         root.addView(web, new FrameLayout.LayoutParams(
@@ -207,16 +208,16 @@ public class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
-        box.setBackgroundColor(Color.BLACK);
+        box.setBackgroundColor(Color.parseColor("#7c3aed"));
         box.setClickable(true);
         box.setOnClickListener(v -> leaveSplash());
 
         SpannableString word = new SpannableString("FOCO.");
-        word.setSpan(new ForegroundColorSpan(Color.parseColor("#4cc38a")),
+        word.setSpan(new ForegroundColorSpan(Color.parseColor("#fbbf24")),
                 4, 5, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         TextView title = new TextView(this);
         title.setText(word);
-        title.setTextColor(Color.parseColor("#e9f4ec"));
+        title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 64);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setLetterSpacing(0.08f);
@@ -229,9 +230,9 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
         FrameLayout bar = new FrameLayout(this);
-        bar.setBackgroundColor(Color.parseColor("#274435"));
+        bar.setBackgroundColor(Color.parseColor("#ffffff55"));
         View fill = new View(this);
-        fill.setBackgroundColor(Color.parseColor("#4cc38a"));
+        fill.setBackgroundColor(Color.parseColor("#fbbf24"));
         fill.setPivotX(0f);
         fill.setScaleX(0f);
         bar.addView(fill, new FrameLayout.LayoutParams(

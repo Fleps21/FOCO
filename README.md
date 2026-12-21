@@ -13,6 +13,15 @@ pensando e o FOCO separa em **Tarefas**, **Ideias** e **Metas**.
   futuras atualizações do app precisam ser assinadas com a mesma chave,
   senão o Android exige desinstalar antes (e os post-its se perdem).
 
+## v3.5 — colorido, igual à referência
+
+- Felipe escolheu mais colorido: fundo lilás claro, topo roxo com
+  formas laranja/rosa/verde, faixa do dia roxa, cards brancos e
+  post-its em cores pastel (roxo, rosa, laranja, amarelo, verde, azul;
+  as cores antigas em verde escuro viram a cor nova da mesma posição,
+  sem perder a escolha de cada post-it), botão + laranja e abertura
+  roxa com FOCO. branco e ponto amarelo.
+
 ## v3.4 — formato rotina
 
 - Inspirado na referência que Felipe mandou (app de rotina): topo em
