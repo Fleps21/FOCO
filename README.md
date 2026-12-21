@@ -13,6 +13,15 @@ pensando e o FOCO separa em **Tarefas**, **Ideias** e **Metas**.
   futuras atualizações do app precisam ser assinadas com a mesma chave,
   senão o Android exige desinstalar antes (e os post-its se perdem).
 
+## v3.4 — formato rotina
+
+- Inspirado na referência que Felipe mandou (app de rotina): topo em
+  bloco com marca e data, faixa "Hoje é <dia da semana>", post-its em
+  lista de largura cheia com ícone grande pelo assunto (🍳 café, 🪥
+  dentes, 🎒 escola...), horário em cima do título no assistente e
+  menu inferior com ícone em bloco quadrado. Mantidos o preto e verde
+  escuro e os cantos retos, sem copiar as cores infantis da referência.
+
 ## v3.3 — abertura animada de verdade
 
 - A abertura virou nativa (MainActivity): FOCO. desliza da direita para
