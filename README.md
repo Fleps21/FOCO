@@ -13,6 +13,14 @@ pensando e o FOCO separa em **Tarefas**, **Ideias** e **Metas**.
   futuras atualizações do app precisam ser assinadas com a mesma chave,
   senão o Android exige desinstalar antes (e os post-its se perdem).
 
+## v3.3 — abertura animada de verdade
+
+- A abertura virou nativa (MainActivity): FOCO. desliza da direita para
+  o centro antes mesmo de o WebView carregar, e a tela sai para a
+  esquerda. O ícone parado que o Android mostrava ao abrir foi removido
+  (values-v31 + drawable transparente), então não há mais o FOCO. só
+  surgindo parado no meio da tela.
+
 ## v3.2 — abertura animada + visual quadrado
 
 - Ao abrir, **FOCO.** entra da direita para a esquerda, pausa e a tela

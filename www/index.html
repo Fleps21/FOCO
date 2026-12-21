@@ -321,7 +321,7 @@ nav button.on::after{width:30px;height:3px;border-radius:0;bottom:0}
     </div>
     <p class="desc" style="margin-top:10px">Com o endereço configurado, o foco verifica sozinho ao abrir e avisa quando houver versão nova.</p>
     <button class="btn menu-btn" id="settings-close" style="text-align:center">Fechar</button>
-    <p class="version">foco v3.2</p>
+    <p class="version">foco v3.3</p>
   </div>
 </div>
 
@@ -339,7 +339,7 @@ const PRIO_COLOR={1:'#8fae99',2:'#d9b45b',3:'#d96a61'};
 const DIMS=[[0.18,'Leve'],[0.38,'Média'],[0.58,'Forte']];
 const KEY='foco_v2';
 
-const VERSION_CODE=14,VERSION_NAME='3.2';
+const VERSION_CODE=15,VERSION_NAME='3.3';
 const DEFAULT_UPDATE_URL='https://raw.githubusercontent.com/Fleps21/foco/main/update.json';
 let S={notes:[],tab:'foco',assistant:{tarefa:true,meta:true,ideia:true},reminders:false,updateUrl:DEFAULT_UPDATE_URL};
 let editing=null,draft=null,found=[],query='',filter='todas',toastTimer=null,undoAction=null;
@@ -1245,6 +1245,7 @@ load();
 /* abertura: FOCO entra da direita, pausa e sai para a esquerda (toque para pular) */
 (function(){
   const splash=$('splash');if(!splash)return;
+  if(window.FocoNative){splash.style.display='none';return} // no APK a abertura é nativa
   const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   let gone=false;
   const leave=()=>{if(gone)return;gone=true;splash.classList.add('out');

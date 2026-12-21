@@ -12,6 +12,7 @@ import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -24,8 +25,19 @@ import android.provider.MediaStore;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.util.Base64;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.JsResult;
@@ -59,6 +71,9 @@ public class MainActivity extends Activity {
     private static final int REQ_NOTIF = 44;
 
     private WebView web;
+    private View splash;
+    private boolean splashGone = false;
+    private final Runnable splashLeave = this::leaveSplash;
     private SpeechRecognizer recognizer;
     private boolean wantListening = false;
     private ValueCallback<Uri[]> fileCallback;
@@ -74,8 +89,21 @@ public class MainActivity extends Activity {
         w.getDecorView().setSystemUiVisibility(0);
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#0f1c22"));
-        setContentView(web);
+        web.setBackgroundColor(Color.parseColor("#030604"));
+
+        FrameLayout root = new FrameLayout(this);
+        root.addView(web, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+        // Abertura nativa: roda antes mesmo de o WebView carregar,
+        // para o FOCO. entrar deslizando em vez de só surgir parado.
+        if (savedInstanceState == null) {
+            splash = buildSplash();
+            root.addView(splash, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        setContentView(root);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -166,6 +194,73 @@ public class MainActivity extends Activity {
         } else {
             web.loadUrl("file:///android_asset/index.html");
         }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    /** Tela preta com FOCO. entrando da direita para a esquerda. */
+    private View buildSplash() {
+        final int screenWidth = getResources().getDisplayMetrics().widthPixels;
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.BLACK);
+        box.setClickable(true);
+        box.setOnClickListener(v -> leaveSplash());
+
+        SpannableString word = new SpannableString("FOCO.");
+        word.setSpan(new ForegroundColorSpan(Color.parseColor("#4cc38a")),
+                4, 5, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        TextView title = new TextView(this);
+        title.setText(word);
+        title.setTextColor(Color.parseColor("#e9f4ec"));
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 64);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setLetterSpacing(0.08f);
+        title.setGravity(Gravity.CENTER);
+        // Começa fora da tela, à direita, e desliza para o centro.
+        title.setTranslationX(screenWidth);
+        title.setAlpha(0f);
+        box.addView(title, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        FrameLayout bar = new FrameLayout(this);
+        bar.setBackgroundColor(Color.parseColor("#274435"));
+        View fill = new View(this);
+        fill.setBackgroundColor(Color.parseColor("#4cc38a"));
+        fill.setPivotX(0f);
+        fill.setScaleX(0f);
+        bar.addView(fill, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+        LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(dp(128), dp(4));
+        barParams.topMargin = dp(20);
+        barParams.gravity = Gravity.CENTER_HORIZONTAL;
+        box.addView(bar, barParams);
+
+        box.post(() -> {
+            title.animate().translationX(0f).alpha(1f).setDuration(750)
+                    .setInterpolator(new DecelerateInterpolator(1.6f)).start();
+            fill.animate().scaleX(1f).setStartDelay(350).setDuration(850).start();
+        });
+        main.postDelayed(splashLeave, 1450);
+        return box;
+    }
+
+    private void leaveSplash() {
+        if (splash == null || splashGone) return;
+        splashGone = true;
+        main.removeCallbacks(splashLeave);
+        final int screenWidth = getResources().getDisplayMetrics().widthPixels;
+        // Continua o movimento: a tela inteira sai para a esquerda.
+        splash.animate().translationX(-screenWidth).setDuration(450)
+                .setInterpolator(new AccelerateInterpolator(1.4f))
+                .withEndAction(() -> splash.setVisibility(View.GONE))
+                .start();
     }
 
     @Override
